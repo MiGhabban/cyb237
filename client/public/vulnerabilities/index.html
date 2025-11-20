@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYB 237 – Vulnerabilities</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <!-- Scroll progress bar -->
+    <div class="progress-bar"></div>
+    <header>
+      <nav>
+        <div class="logo"><i class="fa-solid fa-shield-halved"></i> CYB 237</div>
+        <!-- Menu toggle for mobile navigation -->
+        <div class="menu-toggle">&#9776;</div>
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="index.html" class="active">Vulnerabilities</a></li>
+          <li><a href="../threat-modeling.html">Threat Modeling</a></li>
+          <li><a href="../labs.html">Labs</a></li>
+          <li><a href="../about.html">About Us</a></li>
+        </ul>
+      </nav>
+    </header>
+    <!-- Fullscreen navigation overlay -->
+    <div class="nav-overlay">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="index.html">Vulnerabilities</a></li>
+        <li><a href="../threat-modeling.html">Threat Modeling</a></li>
+        <li><a href="../labs.html">Labs</a></li>
+        <li><a href="../about.html">About Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="vuln-hero reveal-on-scroll">
+      <div class="vuln-hero-content">
+        <span class="hero-overline">Security Assessment</span>
+        <h1 class="hero-title">Discovered Vulnerabilities</h1>
+        <p class="hero-description">Comprehensive analysis of security flaws identified in OWASP Juice Shop</p>
+      </div>
+    </div>
+
+    <!-- Filter and Search Section -->
+    <section class="vuln-controls reveal-on-scroll">
+      <div class="controls-container">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="vuln-search" placeholder="Search vulnerabilities..." />
+        </div>
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="all">
+            <i class="fa-solid fa-list"></i> All
+          </button>
+          <button class="filter-btn" data-filter="high">
+            <i class="fa-solid fa-circle-exclamation"></i> High Risk
+          </button>
+          <button class="filter-btn" data-filter="medium">
+            <i class="fa-solid fa-triangle-exclamation"></i> Medium Risk
+          </button>
+          <button class="filter-btn" data-filter="low">
+            <i class="fa-solid fa-circle-info"></i> Low Risk
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="vulnerabilities-list">
+      <!-- Vulnerability 1 -->
+      <div class="vulnerability-card reveal-on-scroll high-risk" data-risk="high" data-name="Login Admin Bypass SQL Injection">
+        <div class="risk-badge high">HIGH RISK</div>
+        <img src="../assets/sql-injection.png" alt="SQL Injection" class="icon-img" />
+        <div class="vuln-content">
+          <h3>Login Admin Bypass</h3>
+          <div class="vuln-meta">
+            <span class="meta-item">
+              <i class="fa-solid fa-bug"></i> SQL Injection
+            </span>
+            <span class="meta-item">
+              <i class="fa-solid fa-shield-halved"></i> STRIDE: Spoofing
+            </span>
+          </div>
+          <p class="vuln-description">Allows attackers to log in as Administrator without a password by exploiting unvalidated SQL queries.</p>
+          <div class="vuln-impact">
+            <strong>Impact:</strong> Complete account takeover, unauthorized access to sensitive data
+          </div>
+          <a href="exploit-1.html" class="btn">
+            <i class="fa-solid fa-code"></i> Show Exploit
+          </a>
+        </div>
+      </div>
+
+      <!-- Vulnerability 2 -->
+      <div class="vulnerability-card reveal-on-scroll high-risk" data-risk="high" data-name="Weak Admin Password Broken Authentication">
+        <div class="risk-badge high">HIGH RISK</div>
+        <img src="../assets/security.png" alt="Weak Password" class="icon-img" />
+        <div class="vuln-content">
+          <h3>Weak Admin Password</h3>
+          <div class="vuln-meta">
+            <span class="meta-item">
+              <i class="fa-solid fa-key"></i> Broken Authentication
+            </span>
+            <span class="meta-item">
+              <i class="fa-solid fa-shield-halved"></i> STRIDE: Spoofing
+            </span>
+          </div>
+          <p class="vuln-description">The admin account uses a common, easily guessable password that can be cracked through brute force attacks.</p>
+          <div class="vuln-impact">
+            <strong>Impact:</strong> Unauthorized administrative access, system compromise
+          </div>
+          <a href="exploit-2.html" class="btn">
+            <i class="fa-solid fa-code"></i> Show Exploit
+          </a>
+        </div>
+      </div>
+
+      <!-- Vulnerability 3 -->
+      <div class="vulnerability-card reveal-on-scroll high-risk" data-risk="high" data-name="Reflected XSS Cross-Site Scripting">
+        <div class="risk-badge high">HIGH RISK</div>
+        <img src="../assets/xss.png" alt="Reflected XSS" class="icon-img" />
+        <div class="vuln-content">
+          <h3>Reflected XSS</h3>
+          <div class="vuln-meta">
+            <span class="meta-item">
+              <i class="fa-solid fa-code"></i> Cross‑Site Scripting
+            </span>
+            <span class="meta-item">
+              <i class="fa-solid fa-shield-halved"></i> STRIDE: Tampering
+            </span>
+          </div>
+          <p class="vuln-description">Malicious scripts can be injected via the search bar and executed in victim browsers, enabling session hijacking.</p>
+          <div class="vuln-impact">
+            <strong>Impact:</strong> Session theft, credential harvesting, malicious redirects
+          </div>
+          <a href="exploit-3.html" class="btn">
+            <i class="fa-solid fa-code"></i> Show Exploit
+          </a>
+        </div>
+      </div>
+
+      <!-- Vulnerability 4 -->
+      <div class="vulnerability-card reveal-on-scroll medium-risk" data-risk="medium" data-name="Confidential Document Sensitive Data Exposure">
+        <div class="risk-badge medium">MEDIUM RISK</div>
+        <img src="../assets/confidential-folder.png" alt="Confidential Document" class="icon-img" />
+        <div class="vuln-content">
+          <h3>Confidential Document</h3>
+          <div class="vuln-meta">
+            <span class="meta-item">
+              <i class="fa-solid fa-file-shield"></i> Sensitive Data Exposure
+            </span>
+            <span class="meta-item">
+              <i class="fa-solid fa-shield-halved"></i> STRIDE: Information Disclosure
+            </span>
+          </div>
+          <p class="vuln-description">Legal documents are accessible via direct URL manipulation without proper access controls.</p>
+          <div class="vuln-impact">
+            <strong>Impact:</strong> Exposure of confidential business information
+          </div>
+          <a href="exploit-4.html" class="btn">
+            <i class="fa-solid fa-code"></i> Show Exploit
+          </a>
+        </div>
+      </div>
+
+      <!-- Vulnerability 5 -->
+      <div class="vulnerability-card reveal-on-scroll medium-risk" data-risk="medium" data-name="FTP Directory Listing Sensitive Data Exposure">
+        <div class="risk-badge medium">MEDIUM RISK</div>
+        <img src="../assets/ftp.png" alt="FTP Directory" class="icon-img" />
+        <div class="vuln-content">
+          <h3>FTP Directory Listing</h3>
+          <div class="vuln-meta">
+            <span class="meta-item">
+              <i class="fa-solid fa-folder-open"></i> Sensitive Data Exposure
+            </span>
+            <span class="meta-item">
+              <i class="fa-solid fa-shield-halved"></i> STRIDE: Information Disclosure
+            </span>
+          </div>
+          <p class="vuln-description">The server reveals backup files via the <code>/ftp</code> directory, exposing sensitive system information.</p>
+          <div class="vuln-impact">
+            <strong>Impact:</strong> Disclosure of backup files, potential credential exposure
+          </div>
+          <a href="exploit-5.html" class="btn">
+            <i class="fa-solid fa-code"></i> Show Exploit
+          </a>
+        </div>
+      </div>
+
+      <!-- Vulnerability 6 -->
+      <div class="vulnerability-card reveal-on-scroll medium-risk" data-risk="medium" data-name="Scoreboard Access Broken Access Control">
+        <div class="risk-badge medium">MEDIUM RISK</div>
+        <img src="../assets/disruption.png" alt="Scoreboard Access" class="icon-img" />
+        <div class="vuln-content">
+          <h3>Scoreboard Access</h3>
+          <div class="vuln-meta">
+            <span class="meta-item">
+              <i class="fa-solid fa-lock-open"></i> Broken Access Control
+            </span>
+            <span class="meta-item">
+              <i class="fa-solid fa-shield-halved"></i> STRIDE: Elevation of Privilege
+            </span>
+          </div>
+          <p class="vuln-description">Unauthorised access to the hidden admin page <code>/score-board</code> without proper authentication.</p>
+          <div class="vuln-impact">
+            <strong>Impact:</strong> Access to administrative features, information disclosure
+          </div>
+          <a href="exploit-6.html" class="btn">
+            <i class="fa-solid fa-code"></i> Show Exploit
+          </a>
+        </div>
+      </div>
+
+      <!-- Vulnerability 7 -->
+      <div class="vulnerability-card reveal-on-scroll medium-risk" data-risk="medium" data-name="DOM-based XSS Cross-Site Scripting">
+        <div class="risk-badge medium">MEDIUM RISK</div>
+        <img src="../assets/code.png" alt="DOM-based XSS" class="icon-img" />
+        <div class="vuln-content">
+          <h3>DOM‑based XSS</h3>
+          <div class="vuln-meta">
+            <span class="meta-item">
+              <i class="fa-solid fa-code"></i> Cross‑Site Scripting
+            </span>
+            <span class="meta-item">
+              <i class="fa-solid fa-shield-halved"></i> STRIDE: Tampering
+            </span>
+          </div>
+          <p class="vuln-description">The search function executes HTML locally in the browser without proper sanitization.</p>
+          <div class="vuln-impact">
+            <strong>Impact:</strong> Client-side code execution, data manipulation
+          </div>
+          <a href="exploit-7.html" class="btn">
+            <i class="fa-solid fa-code"></i> Show Exploit
+          </a>
+        </div>
+      </div>
+
+      <!-- Vulnerability 8 -->
+      <div class="vulnerability-card reveal-on-scroll low-risk" data-risk="low" data-name="Stack Trace Leak Security Misconfiguration">
+        <div class="risk-badge low">LOW RISK</div>
+        <img src="../assets/error-page.png" alt="Stack Trace Leak" class="icon-img" />
+        <div class="vuln-content">
+          <h3>Stack Trace Leak</h3>
+          <div class="vuln-meta">
+            <span class="meta-item">
+              <i class="fa-solid fa-server"></i> Security Misconfiguration
+            </span>
+            <span class="meta-item">
+              <i class="fa-solid fa-shield-halved"></i> STRIDE: Information Disclosure
+            </span>
+          </div>
+          <p class="vuln-description">Error messages reveal server technologies such as SQLite and Node.js, aiding reconnaissance.</p>
+          <div class="vuln-impact">
+            <strong>Impact:</strong> Information leakage for targeted attacks
+          </div>
+          <a href="exploit-8.html" class="btn">
+            <i class="fa-solid fa-code"></i> Show Exploit
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2025 CYB 237 Project – King Abdulaziz University
+    </footer>
+    <!-- Scroll to top button -->
+    <div class="scroll-top-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7" /></svg>
+    </div>
+    <script src="../script.js"></script>
+    <script src="../vulnerabilities.js"></script>
+  </body>
+</html>

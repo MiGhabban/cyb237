@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYB 237 – Comprehensive Security Assessment</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <!-- Scroll progress bar -->
+    <div class="progress-bar"></div>
+    <header>
+      <nav>
+        <div class="logo"><i class="fa-solid fa-shield-halved"></i> CYB 237</div>
+        <!-- Menu toggle for mobile navigation -->
+        <div class="menu-toggle">&#9776;</div>
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="vulnerabilities/index.html">Vulnerabilities</a></li>
+          <li><a href="threat-modeling.html">Threat Modeling</a></li>
+          <li><a href="labs.html">Labs</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </nav>
+    </header>
+    <!-- Fullscreen navigation overlay -->
+    <div class="nav-overlay">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="vulnerabilities/index.html">Vulnerabilities</a></li>
+        <li><a href="threat-modeling.html">Threat Modeling</a></li>
+        <li><a href="labs.html">Labs</a></li>
+        <li><a href="about.html">About Us</a></li>
+      </ul>
+    </div>
+    <!-- Hero section -->
+    <div class="hero-container">
+      <!-- Parallax background -->
+      <div class="parallax-bg"></div>
+      <span class="hero-overline">Confidential Report</span>
+      <h1 class="hero-title">Comprehensive<br>Security Assessment</h1>
+      <div class="hero-separator"></div>
+      <h2 class="hero-subtitle">OWASP Juice Shop</h2>
+      <!-- Scroll indicator -->
+      <div class="scroll-indicator">
+        <div class="mouse">
+          <div class="wheel"></div>
+        </div>
+        <div class="arrow-down">
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Stats Section -->
+    <section class="quick-stats reveal-on-scroll">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fa-solid fa-bug"></i>
+          </div>
+          <div class="stat-number" data-target="8">0</div>
+          <div class="stat-label">Critical Vulnerabilities</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div class="stat-number" data-target="6">0</div>
+          <div class="stat-label">STRIDE Categories</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fa-solid fa-flask"></i>
+          </div>
+          <div class="stat-number" data-target="3">0</div>
+          <div class="stat-label">Interactive Labs</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <div class="stat-number" data-target="6">0</div>
+          <div class="stat-label">Team Members</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Executive summary -->
+    <section class="executive-summary reveal-on-scroll">
+      <div class="summary-container">
+        <div class="header">
+          <h1>Executive Summary</h1>
+        </div>
+        <div class="content-block">
+          This report documents a penetration testing engagement performed on <span class="highlight">OWASP Juice Shop</span>, a simulated e-commerce application. We selected this platform as it represents a modern web application architecture containing common vulnerabilities found in real-world enterprise systems. The objective was to identify vulnerabilities using the <span class="highlight">STRIDE threat model</span> and demonstrate the impact of these flaws.
+        </div>
+        <div class="content-block">
+          We successfully identified <span class="stat-highlight">8 critical vulnerabilities</span>, ranging from SQL Injection to Sensitive Data Exposure. This assessment highlights the risks facing the organisation and provides actionable mitigation strategies to fortify the security posture.
+        </div>
+        <div class="disclaimer-box">
+          <div class="warning-icon">
+            <!-- Warning icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          </div>
+          <div>
+            <strong>Disclaimer:</strong> This project was conducted in a controlled, isolated environment for educational purposes only.
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Threat Analysis -->
+    <section class="threat-analysis reveal-on-scroll">
+      <div class="analysis-container">
+        <div class="header">
+          <h1>Threat Analysis</h1>
+        </div>
+        <div class="intro-text">
+          A comprehensive threat analysis was performed to understand the potential risks targeting the OWASP Juice Shop application. This analysis focuses on identifying how attackers may exploit weaknesses, what assets are at risk, and how each vulnerability aligns with established threat modelling standards.
+        </div>
+        <div class="methods-grid">
+          <div class="method-card">
+            <div class="method-icon">
+              <!-- Shield icon -->
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              <h3 class="method-title">STRIDE Framework</h3>
+            </div>
+            <p class="method-desc">
+              We used the STRIDE framework to categorise and evaluate threats, ensuring a structured approach to identifying potential security flaws across the application's architecture.
+            </p>
+          </div>
+          <div class="method-card">
+            <div class="method-icon">
+              <!-- Bowtie icon -->
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+              <h3 class="method-title">Bowtie Diagram</h3>
+            </div>
+            <p class="method-desc">
+              To clearly illustrate the relationship between threats, causes, impacts and security controls, we developed a Bowtie Diagram to visualise how an attacker could compromise the administrator account.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- STRIDE Threat Model Visual -->
+    <section class="stride-visual reveal-on-scroll">
+      <div class="header">
+        <h1>STRIDE Threat Model</h1>
+      </div>
+      <p class="description">Below is an overview of threats identified using the STRIDE methodology:</p>
+      <div class="stride-wrapper">
+        <div class="stride-col">
+          <div class="stride-box s-box">S</div>
+          <div class="stride-label">Spoofing</div>
+        </div>
+        <div class="stride-col">
+          <div class="stride-box t-box">T</div>
+          <div class="stride-label">Tampering</div>
+        </div>
+        <div class="stride-col">
+          <div class="stride-box r-box">R</div>
+          <div class="stride-label">Repudiation</div>
+        </div>
+        <div class="stride-col">
+          <div class="stride-box i-box">I</div>
+          <div class="stride-label">Information Disclosure</div>
+        </div>
+        <div class="stride-col">
+          <div class="stride-box d-box">D</div>
+          <div class="stride-label">Denial of Service</div>
+        </div>
+        <div class="stride-col">
+          <div class="stride-box e-box">E</div>
+          <div class="stride-label">Elevation of Privilege</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STRIDE Model -->
+    <section class="stride-model reveal-on-scroll">
+      <div class="table-wrapper">
+        <table class="stride-table">
+          <thead>
+            <tr>
+              <th width="30%">Threat Category</th>
+              <th width="40%">Description</th>
+              <th width="30%">Juice Shop Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="stride-cell">
+                  <div class="letter-box s-type">S</div>
+                  <span class="threat-name">Spoofing</span>
+                </div>
+              </td>
+              <td>Impersonating a legitimate user or service.</td>
+              <td><span class="example-tag">Login Admin Bypass</span></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="stride-cell">
+                  <div class="letter-box t-type">T</div>
+                  <span class="threat-name">Tampering</span>
+                </div>
+              </td>
+              <td>Unauthorised modification of data.</td>
+              <td><span class="example-tag">Manipulating API requests</span></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="stride-cell">
+                  <div class="letter-box r-type">R</div>
+                  <span class="threat-name">Repudiation</span>
+                </div>
+              </td>
+              <td>Denying an action took place (no logging).</td>
+              <td><span class="example-tag">Missing logs on actions</span></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="stride-cell">
+                  <div class="letter-box i-type">I</div>
+                  <span class="threat-name">Info Disclosure</span>
+                </div>
+              </td>
+              <td>Exposure of sensitive information.</td>
+              <td><span class="example-tag">Sensitive Data Exposure</span></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="stride-cell">
+                  <div class="letter-box d-type">D</div>
+                  <span class="threat-name">Denial of Service</span>
+                </div>
+              </td>
+              <td>Disrupting service availability.</td>
+              <td><span class="example-tag">Brute Force / FTP overload</span></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="stride-cell">
+                  <div class="letter-box e-type">E</div>
+                  <span class="threat-name">Elevation</span>
+                </div>
+              </td>
+              <td>Gaining unauthorized higher access.</td>
+              <td><span class="example-tag">Admin route access</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <!-- Bowtie diagram -->
+    <section class="bowtie reveal-on-scroll">
+      <div class="bowtie-card">
+        <div class="header">
+          <h1>Bowtie Risk Diagram</h1>
+          <p>Scenario: Administrator Account Compromise</p>
+        </div>
+        <div class="diagram-flow">
+          <div class="box">
+            <div class="box-header t-accent">
+              <!-- Triangle warning icon -->
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+              Threats (Causes)
+            </div>
+            <ul>
+              <li>SQL Injection Login Bypass</li>
+              <li>Weak Admin Password</li>
+              <li>Broken Access Control</li>
+              <li>Insecure API Endpoints</li>
+              <li>Insufficient Input Validation</li>
+            </ul>
+          </div>
+          <div class="arrow-connector">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+          <div class="box center-event">
+            <div class="center-content">
+              TOP EVENT
+              <div style="margin-top:8px; font-size:14px; font-weight:400; color:#cbd5e1;">Administrator<br>Account Compromise</div>
+            </div>
+          </div>
+          <div class="arrow-connector">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+          <div class="box">
+            <div class="box-header i-accent">
+              <!-- Consequences icon -->
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+              Consequences
+            </div>
+            <ul>
+              <li>Full system takeover</li>
+              <li>Leakage of customer data</li>
+              <li>Tampering with orders</li>
+              <li>Privilege escalation</li>
+              <li>Website defacement</li>
+            </ul>
+          </div>
+        </div>
+        <div class="controls-wrapper">
+          <div class="control-box prev-box">
+            <div class="control-title c-prev">
+              <!-- Shield icon -->
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              Preventive Controls
+            </div>
+            <ul>
+              <li>Parameterized SQL queries</li>
+              <li>Strong password enforcement</li>
+              <li>Role-based access control (RBAC)</li>
+              <li>Input sanitisation</li>
+            </ul>
+          </div>
+          <div class="control-box mit-box">
+            <div class="control-title c-mit">
+              <!-- Info icon -->
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              Mitigative Controls
+            </div>
+            <ul>
+              <li>Logging and monitoring</li>
+              <li>Incident response plan</li>
+              <li>Forced logout after alerts</li>
+              <li>Backup &amp; recovery procedures</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Conclusion -->
+    <section class="conclusion reveal-on-scroll">
+      <div class="header">
+        <h1>Conclusion</h1>
+      </div>
+      <p>
+        Our assessment highlights significant weaknesses across authentication, input validation, access control and data handling. Addressing these issues—through parameterised queries, strong credentials, proper authorisation checks and secure configuration—will greatly reduce the attack surface of the application. Continuous monitoring and periodic security reviews are recommended to maintain a robust security posture.
+      </p>
+    </section>
+    <footer>
+      © 2025 CYB 237 Project – King Abdulaziz University
+    </footer>
+    <!-- Scroll to top button -->
+    <div class="scroll-top-btn">
+      <!-- Up arrow icon -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7" /></svg>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYB 237 – Threat Modeling</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Scroll progress bar -->
+    <div class="progress-bar"></div>
+    <header>
+      <nav>
+        <div class="logo"><i class="fa-solid fa-shield-halved"></i> CYB 237</div>
+        <!-- Menu toggle for mobile navigation -->
+        <div class="menu-toggle">&#9776;</div>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="vulnerabilities/index.html">Vulnerabilities</a></li>
+          <li><a href="threat-modeling.html" class="active">Threat Modeling</a></li>
+          <li><a href="labs.html">Labs</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </nav>
+    </header>
+    <!-- Fullscreen navigation overlay -->
+    <div class="nav-overlay">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="vulnerabilities/index.html">Vulnerabilities</a></li>
+        <li><a href="threat-modeling.html">Threat Modeling</a></li>
+        <li><a href="labs.html">Labs</a></li>
+        <li><a href="about.html">About Us</a></li>
+      </ul>
+    </div>
+    <!-- Hero section -->
+    <div class="hero-container">
+      <div class="parallax-bg"></div>
+      <span class="hero-overline">STRIDE Analysis</span>
+      <h1 class="hero-title">Threat Modeling</h1>
+      <div class="hero-separator"></div>
+      <h2 class="hero-subtitle">OWASP Juice Shop</h2>
+    </div>
+    <!-- STRIDE Threat Analysis section -->
+    <section class="tm-section reveal-on-scroll">
+      <h1>STRIDE Threat Analysis</h1>
+      <p class="description">
+        Using the STRIDE methodology, we categorised threats against the OWASP Juice Shop and identified the associated mitigations. Each card below summarises typical attacks and defences for a given category.
+      </p>
+      <div class="tm-grid">
+        <div class="tm-card spoofing">
+          <div class="tm-card-icon">
+            <i class="fa-solid fa-user-secret"></i>
+          </div>
+          <h3>Spoofing</h3>
+          <div class="tm-divider"></div>
+          <h4><i class="fa-solid fa-triangle-exclamation"></i> Threats</h4>
+          <ul>
+            <li>SQL Injection login bypass allows impersonation of administrators.</li>
+            <li>Guessable or weak admin credentials enable brute force attacks.</li>
+            <li>Session hijacking via stolen tokens.</li>
+          </ul>
+          <h4><i class="fa-solid fa-shield-halved"></i> Mitigations</h4>
+          <ul>
+            <li>Use parameterised queries to prevent injection.</li>
+            <li>Implement strong password policies and multi‑factor authentication.</li>
+            <li>Generate unpredictable session identifiers and enforce session timeouts.</li>
+          </ul>
+        </div>
+        <div class="tm-card tampering">
+          <div class="tm-card-icon">
+            <i class="fa-solid fa-pen-to-square"></i>
+          </div>
+          <h3>Tampering</h3>
+          <div class="tm-divider"></div>
+          <h4><i class="fa-solid fa-triangle-exclamation"></i> Threats</h4>
+          <ul>
+            <li>Manipulating API requests to alter orders or account data.</li>
+            <li>Injecting malicious JavaScript through reflected or DOM‑based XSS.</li>
+            <li>Bypassing access control to modify restricted pages.</li>
+          </ul>
+          <h4><i class="fa-solid fa-shield-halved"></i> Mitigations</h4>
+          <ul>
+            <li>Validate and sanitise all client‑supplied input.</li>
+            <li>Enforce strict Content‑Security‑Policy (CSP) headers.</li>
+            <li>Implement role‑based access controls (RBAC) and server‑side checks.</li>
+          </ul>
+        </div>
+        <div class="tm-card repudiation">
+          <div class="tm-card-icon">
+            <i class="fa-solid fa-file-circle-xmark"></i>
+          </div>
+          <h3>Repudiation</h3>
+          <div class="tm-divider"></div>
+          <h4><i class="fa-solid fa-triangle-exclamation"></i> Threats</h4>
+          <ul>
+            <li>Attackers deleting or altering logs to conceal activities.</li>
+            <li>Insufficient logging for privileged actions.</li>
+          </ul>
+          <h4><i class="fa-solid fa-shield-halved"></i> Mitigations</h4>
+          <ul>
+            <li>Ensure comprehensive, tamper‑evident logging of all critical events.</li>
+            <li>Secure log storage and implement log integrity checks.</li>
+            <li>Regularly audit and monitor logs for anomalies.</li>
+          </ul>
+        </div>
+        <div class="tm-card disclosure">
+          <div class="tm-card-icon">
+            <i class="fa-solid fa-eye"></i>
+          </div>
+          <h3>Information Disclosure</h3>
+          <div class="tm-divider"></div>
+          <h4><i class="fa-solid fa-triangle-exclamation"></i> Threats</h4>
+          <ul>
+            <li>Direct access to confidential documents via predictable URLs.</li>
+            <li>Directory listing of backup files and source code.</li>
+            <li>Verbose error messages revealing stack traces.</li>
+          </ul>
+          <h4><i class="fa-solid fa-shield-halved"></i> Mitigations</h4>
+          <ul>
+            <li>Restrict access to sensitive files and disable directory browsing.</li>
+            <li>Sanitise error responses and hide stack traces in production.</li>
+            <li>Encrypt data at rest and in transit.</li>
+          </ul>
+        </div>
+        <div class="tm-card dos">
+          <div class="tm-card-icon">
+            <i class="fa-solid fa-server"></i>
+          </div>
+          <h3>Denial of Service</h3>
+          <div class="tm-divider"></div>
+          <h4><i class="fa-solid fa-triangle-exclamation"></i> Threats</h4>
+          <ul>
+            <li>Brute force authentication or resource exhaustion through automated requests.</li>
+            <li>Abusing search functionality to overload the server.</li>
+          </ul>
+          <h4><i class="fa-solid fa-shield-halved"></i> Mitigations</h4>
+          <ul>
+            <li>Implement rate limiting and CAPTCHAs on sensitive endpoints.</li>
+            <li>Use load balancing and resource quotas to absorb spikes.</li>
+            <li>Monitor traffic patterns and employ a Web Application Firewall.</li>
+          </ul>
+        </div>
+        <div class="tm-card elevation">
+          <div class="tm-card-icon">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </div>
+          <h3>Elevation of Privilege</h3>
+          <div class="tm-divider"></div>
+          <h4><i class="fa-solid fa-triangle-exclamation"></i> Threats</h4>
+          <ul>
+            <li>Broken access controls granting admin access to regular users.</li>
+            <li>Privilege escalation through unprotected admin routes (e.g., score board).</li>
+          </ul>
+          <h4><i class="fa-solid fa-shield-halved"></i> Mitigations</h4>
+          <ul>
+            <li>Adopt least‑privilege principles and robust authorisation checks.</li>
+            <li>Harden admin interfaces with authentication and segmentation.</li>
+            <li>Regularly test access controls using automated tools.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- Risk matrix section -->
+    <section class="tm-section reveal-on-scroll">
+      <h1>Risk Assessment Matrix</h1>
+      <p class="description">The matrix below rates the likelihood and impact of each identified vulnerability, yielding an overall risk level.</p>
+      <div class="table-container">
+        <table class="risk-table">
+          <thead>
+            <tr>
+              <th>Vulnerability</th>
+              <th>Likelihood</th>
+              <th>Impact</th>
+              <th>Risk Level</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SQL Injection Login Bypass</td>
+              <td><span class="likelihood-badge high">High</span></td>
+              <td><span class="impact-badge high">High</span></td>
+              <td><span class="risk-tag risk-critical">Critical</span></td>
+            </tr>
+            <tr>
+              <td>Weak Admin Password</td>
+              <td><span class="likelihood-badge high">High</span></td>
+              <td><span class="impact-badge high">High</span></td>
+              <td><span class="risk-tag risk-high">High</span></td>
+            </tr>
+            <tr>
+              <td>Reflected XSS</td>
+              <td><span class="likelihood-badge medium">Medium</span></td>
+              <td><span class="impact-badge high">High</span></td>
+              <td><span class="risk-tag risk-high">High</span></td>
+            </tr>
+            <tr>
+              <td>DOM‑based XSS</td>
+              <td><span class="likelihood-badge medium">Medium</span></td>
+              <td><span class="impact-badge medium">Medium</span></td>
+              <td><span class="risk-tag risk-medium">Medium</span></td>
+            </tr>
+            <tr>
+              <td>Confidential Document Exposure</td>
+              <td><span class="likelihood-badge medium">Medium</span></td>
+              <td><span class="impact-badge medium">Medium</span></td>
+              <td><span class="risk-tag risk-medium">Medium</span></td>
+            </tr>
+            <tr>
+              <td>FTP Directory Listing</td>
+              <td><span class="likelihood-badge medium">Medium</span></td>
+              <td><span class="impact-badge low">Low</span></td>
+              <td><span class="risk-tag risk-low">Low</span></td>
+            </tr>
+            <tr>
+              <td>Scoreboard Access</td>
+              <td><span class="likelihood-badge high">High</span></td>
+              <td><span class="impact-badge medium">Medium</span></td>
+              <td><span class="risk-tag risk-high">High</span></td>
+            </tr>
+            <tr>
+              <td>Stack Trace Leak</td>
+              <td><span class="likelihood-badge low">Low</span></td>
+              <td><span class="impact-badge low">Low</span></td>
+              <td><span class="risk-tag risk-low">Low</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <!-- Attack surface section -->
+    <section class="tm-section reveal-on-scroll">
+      <h1>Attack Surface Analysis</h1>
+      <p class="description">Understanding how data flows through the Juice Shop helps prioritise defences. Entry points, trust boundaries and data flows are summarised below.</p>
+      <div class="surface-grid">
+        <div class="surface-box">
+          <div class="surface-icon">
+            <i class="fa-solid fa-door-open"></i>
+          </div>
+          <h3>Entry Points</h3>
+          <ul>
+            <li>Login and registration pages</li>
+            <li>Product catalogue and search</li>
+            <li>API endpoints for orders, comments and administration</li>
+            <li>File download endpoints (legal documents)</li>
+          </ul>
+        </div>
+        <div class="surface-box">
+          <div class="surface-icon">
+            <i class="fa-solid fa-shield"></i>
+          </div>
+          <h3>Trust Boundaries</h3>
+          <ul>
+            <li>Client browser ↔ Web server</li>
+            <li>Web server ↔ Application logic</li>
+            <li>Application ↔ Database</li>
+            <li>Admin interface ↔ User privileges</li>
+          </ul>
+        </div>
+        <div class="surface-box">
+          <div class="surface-icon">
+            <i class="fa-solid fa-diagram-project"></i>
+          </div>
+          <h3>Data Flows</h3>
+          <ul>
+            <li>User credentials and sessions stored in the database</li>
+            <li>Orders and payments processed via APIs</li>
+            <li>Comments and search queries passed to backend services</li>
+            <li>File contents served from the file system</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- Strategic recommendations section -->
+    <section class="tm-section reveal-on-scroll">
+      <h1>Strategic Recommendations</h1>
+      <p class="description">Security improvements should be prioritised over immediate, short‑term and long‑term horizons.</p>
+      <div class="recommendations-grid">
+        <div class="rec-box immediate">
+          <div class="rec-header">
+            <i class="fa-solid fa-bolt"></i>
+            <h3>Immediate Actions</h3>
+          </div>
+          <ul>
+            <li>Sanitise user inputs and deploy parameterised queries across the codebase.</li>
+            <li>Reset the administrator password and enforce a strong complexity policy.</li>
+            <li>Disable directory listings and remove sensitive files from public folders.</li>
+            <li>Suppress verbose error messages in production.</li>
+          </ul>
+          <div class="rec-timeline">Timeline: 1-7 days</div>
+        </div>
+        <div class="rec-box short">
+          <div class="rec-header">
+            <i class="fa-solid fa-calendar-days"></i>
+            <h3>Short‑Term Actions</h3>
+          </div>
+          <ul>
+            <li>Implement multi‑factor authentication for all admin accounts.</li>
+            <li>Adopt a Web Application Firewall and enable rate limiting.</li>
+            <li>Introduce centralised logging and monitoring with alerting.</li>
+            <li>Conduct a formal code review and penetration test.</li>
+          </ul>
+          <div class="rec-timeline">Timeline: 1-3 months</div>
+        </div>
+        <div class="rec-box long">
+          <div class="rec-header">
+            <i class="fa-solid fa-road"></i>
+            <h3>Long‑Term Actions</h3>
+          </div>
+          <ul>
+            <li>Integrate security testing into the CI/CD pipeline.</li>
+            <li>Implement security awareness training for developers and staff.</li>
+            <li>Launch a responsible disclosure program or bug bounty.</li>
+            <li>Continuously re‑evaluate threat models as the application evolves.</li>
+          </ul>
+          <div class="rec-timeline">Timeline: 6-12 months</div>
+        </div>
+      </div>
+    </section>
+    <footer>
+      © 2025 CYB 237 Project – King Abdulaziz University
+    </footer>
+    <!-- Scroll to top button -->
+    <div class="scroll-top-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7" /></svg>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

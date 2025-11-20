@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYB 237 – Interactive Security Labs</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  </head>
+  <body>
+    <!-- Animated Background -->
+    <div class="labs-bg-animation">
+      <div class="labs-particle"></div>
+      <div class="labs-particle"></div>
+      <div class="labs-particle"></div>
+      <div class="labs-particle"></div>
+      <div class="labs-particle"></div>
+    </div>
+
+    <!-- Scroll progress bar -->
+    <div class="progress-bar"></div>
+    
+    <header>
+      <nav>
+        <div class="logo"><i class="fa-solid fa-shield-halved"></i> CYB 237</div>
+        <div class="menu-toggle">&#9776;</div>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="vulnerabilities/index.html">Vulnerabilities</a></li>
+          <li><a href="threat-modeling.html">Threat Modeling</a></li>
+          <li><a href="labs.html" class="active">Labs</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Fullscreen navigation overlay -->
+    <div class="nav-overlay">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="vulnerabilities/index.html">Vulnerabilities</a></li>
+        <li><a href="threat-modeling.html">Threat Modeling</a></li>
+        <li><a href="labs.html">Labs</a></li>
+        <li><a href="about.html">About Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Hero Section with Glassmorphism -->
+    <div class="labs-hero">
+      <div class="labs-hero-content">
+        <div class="labs-badge">
+          <i class="fas fa-flask"></i>
+          <span>Interactive Learning Environment</span>
+        </div>
+        <h1 class="labs-hero-title">
+          <span class="gradient-text">Cybersecurity</span> Training Labs
+        </h1>
+        <p class="labs-hero-subtitle">
+          Master penetration testing through hands-on practice in a safe, controlled environment
+        </p>
+        <div class="labs-hero-stats">
+          <div class="labs-stat-item">
+            <div class="labs-stat-number" data-target="3">0</div>
+            <div class="labs-stat-label">Interactive Labs</div>
+          </div>
+          <div class="labs-stat-item">
+            <div class="labs-stat-number" data-target="18">0</div>
+            <div class="labs-stat-label">Attack Vectors</div>
+          </div>
+          <div class="labs-stat-item">
+            <div class="labs-stat-number" data-target="100">0</div>
+            <div class="labs-stat-label">% Safe</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Labs Container -->
+    <div class="labs-main-container">
+      <!-- Labs Navigation -->
+      <div class="labs-nav-container">
+        <div class="labs-nav-wrapper">
+          <button class="labs-nav-btn active" data-lab="sql">
+            <div class="labs-nav-icon">
+              <i class="fas fa-database"></i>
+              <div class="labs-nav-glow"></div>
+            </div>
+            <div class="labs-nav-content">
+              <h3>SQL Injection</h3>
+              <p>Database Exploitation</p>
+            </div>
+            <div class="labs-nav-arrow"><i class="fas fa-chevron-right"></i></div>
+          </button>
+
+          <button class="labs-nav-btn" data-lab="xss">
+            <div class="labs-nav-icon">
+              <i class="fas fa-code"></i>
+              <div class="labs-nav-glow"></div>
+            </div>
+            <div class="labs-nav-content">
+              <h3>Cross-Site Scripting</h3>
+              <p>Client-Side Attacks</p>
+            </div>
+            <div class="labs-nav-arrow"><i class="fas fa-chevron-right"></i></div>
+          </button>
+
+          <button class="labs-nav-btn" data-lab="session">
+            <div class="labs-nav-icon">
+              <i class="fas fa-key"></i>
+              <div class="labs-nav-glow"></div>
+            </div>
+            <div class="labs-nav-content">
+              <h3>Session Hijacking</h3>
+              <p>Authentication Bypass</p>
+            </div>
+            <div class="labs-nav-arrow"><i class="fas fa-chevron-right"></i></div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Labs Content Area -->
+      <div class="labs-content-area">
+        
+        <!-- SQL Injection Lab -->
+        <div class="labs-panel active" id="lab-sql">
+          <div class="labs-panel-header">
+            <div class="labs-panel-title">
+              <div class="labs-panel-icon sql-gradient">
+                <i class="fas fa-database"></i>
+              </div>
+              <div>
+                <h2>SQL Injection Laboratory</h2>
+                <p>Test and analyze database query manipulation techniques</p>
+              </div>
+            </div>
+            <div class="labs-panel-actions">
+              <button class="labs-action-btn" onclick="clearLabHistory('sql')">
+                <i class="fas fa-trash"></i>
+                <span>Clear</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="labs-alert labs-alert-warning">
+            <i class="fas fa-shield-halved"></i>
+            <div>
+              <strong>Educational Environment</strong>
+              <p>All operations are simulated client-side for learning purposes only. No real databases are affected.</p>
+            </div>
+          </div>
+
+          <div class="labs-workspace">
+            <!-- Input Section -->
+            <div class="labs-workspace-section">
+              <div class="labs-section-header">
+                <h3><i class="fas fa-terminal"></i> Payload Console</h3>
+                <div class="labs-section-badge">Interactive</div>
+              </div>
+              
+              <div class="labs-terminal">
+                <div class="labs-terminal-header">
+                  <div class="labs-terminal-dots">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="labs-terminal-title">SQL Query Builder</div>
+                  <div class="labs-terminal-actions">
+                    <button onclick="document.getElementById('sql-input').value = ''">
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="labs-terminal-body">
+                  <div class="labs-terminal-prompt">
+                    <span class="labs-prompt-symbol">$</span>
+                    <span class="labs-prompt-path">~/labs/sql-injection</span>
+                    <span class="labs-prompt-cursor">▊</span>
+                  </div>
+                  <textarea 
+                    id="sql-input" 
+                    class="labs-code-input" 
+                    placeholder="Enter SQL injection payload..."
+                    spellcheck="false"
+                  ></textarea>
+                </div>
+                <div class="labs-terminal-footer">
+                  <div class="labs-terminal-info">
+                    <span><i class="fas fa-circle" style="color: #10b981"></i> Ready</span>
+                    <span>UTF-8</span>
+                    <span>SQL</span>
+                  </div>
+                  <div class="labs-terminal-buttons">
+                    <button class="labs-btn labs-btn-secondary" onclick="resetLab('sql')">
+                      <i class="fas fa-rotate-right"></i> Reset
+                    </button>
+                    <button class="labs-btn labs-btn-primary" onclick="executePayload('sql')">
+                      <i class="fas fa-play"></i> Execute
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Output Section -->
+            <div class="labs-workspace-section">
+              <div class="labs-section-header">
+                <h3><i class="fas fa-chart-line"></i> Analysis Results</h3>
+                <div class="labs-section-badge labs-badge-pulse">Live</div>
+              </div>
+              
+              <div class="labs-output" id="sql-output">
+                <div class="labs-output-empty">
+                  <div class="labs-empty-icon">
+                    <i class="fas fa-flask"></i>
+                  </div>
+                  <h4>Ready to Analyze</h4>
+                  <p>Enter a SQL injection payload and click Execute to see detailed analysis</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payload Library -->
+          <div class="labs-library">
+            <div class="labs-library-header">
+              <h3><i class="fas fa-book-open"></i> Payload Library</h3>
+              <div class="labs-library-filter">
+                <button class="labs-filter-btn active" data-filter="all">All</button>
+                <button class="labs-filter-btn" data-filter="critical">Critical</button>
+                <button class="labs-filter-btn" data-filter="high">High</button>
+                <button class="labs-filter-btn" data-filter="medium">Medium</button>
+              </div>
+            </div>
+
+            <div class="labs-payload-grid">
+              <div class="labs-payload-card" data-severity="critical" onclick="loadPayload('sql', &quot;' OR '1'='1&quot;)">
+                <div class="labs-payload-header">
+                  <span class="labs-severity-badge critical">
+                    <i class="fas fa-skull-crossbones"></i> Critical
+                  </span>
+                  <button class="labs-copy-btn" onclick="event.stopPropagation(); copyText(&quot;' OR '1'='1&quot;)">
+                    <i class="fas fa-copy"></i>
+                  </button>
+                </div>
+                <h4>Authentication Bypass</h4>
+                <code class="labs-code-block">' OR '1'='1</code>
+                <p>Makes WHERE clause always true, bypassing login authentication</p>
+                <div class="labs-payload-meta">
+                  <span><i class="fas fa-shield-alt"></i> OWASP A03</span>
+                  <span><i class="fas fa-star"></i> Popular</span>
+                </div>
+              </div>
+
+              <div class="labs-payload-card" data-severity="critical" onclick="loadPayload('sql', &quot;' UNION SELECT username, password FROM users --&quot;)">
+                <div class="labs-payload-header">
+                  <span class="labs-severity-badge critical">
+                    <i class="fas fa-skull-crossbones"></i> Critical
+                  </span>
+                  <button class="labs-copy-btn" onclick="event.stopPropagation(); copyText(&quot;' UNION SELECT username, password FROM users --&quot;)">
+                    <i class="fas fa-copy"></i>
+                  </button>
+                </div>
+                <h4>Data Extraction</h4>
+                <code class="labs-code-block">' UNION SELECT username, password FROM users --</code>
+                <p>Extracts sensitive data from database tables using UNION</p>
+                <div class="labs-payload-meta">
+                  <span><i class="fas fa-database"></i> Data Leak</span>
+                  <span><i class="fas fa-fire"></i> Advanced</span>
+                </div>
+              </div>
+
+              <div class="labs-payload-card" data-severity="critical" onclick="loadPayload('sql', &quot;'; DROP TABLE users; --&quot;)">
+                <div class="labs-payload-header">
+                  <span class="labs-severity-badge critical">
+                    <i class="fas fa-skull-crossbones"></i> Critical
+                  </span>
+                  <button class="labs-copy-btn" onclick="event.stopPropagation(); copyText(&quot;'; DROP TABLE users; --&quot;)">
+                    <i class="fas fa-copy"></i>
+                  </button>
+                </div>
+                <h4>Destructive Query</h4>
+                <code class="labs-code-block">'; DROP TABLE users; --</code>
+                <p>Attempts to delete entire database table - catastrophic impact</p>
+                <div class="labs-payload-meta">
+                  <span><i class="fas fa-bomb"></i> Destructive</span>
+                  <span><i class="fas fa-exclamation-triangle"></i> Dangerous</span>
+                </div>
+              </div>
+
+              <div class="labs-payload-card" data-severity="high" onclick="loadPayload('sql', &quot;admin' --&quot;)">
+                <div class="labs-payload-header">
+                  <span class="labs-severity-badge high">
+                    <i class="fas fa-exclamation-circle"></i> High
+                  </span>
+                  <button class="labs-copy-btn" onclick="event.stopPropagation(); copyText(&quot;admin' --&quot;)">
+                    <i class="fas fa-copy"></i>
+                  </button>
+                </div>
+                <h4>Comment Injection</h4>
+                <code class="labs-code-block">admin' --</code>
+                <p>Comments out password check, logs in as admin</p>
+                <div class="labs-payload-meta">
+                  <span><i class="fas fa-user-shield"></i> Admin Access</span>
+                  <span><i class="fas fa-bolt"></i> Fast</span>
+                </div>
+              </div>
+
+              <div class="labs-payload-card" data-severity="medium" onclick="loadPayload('sql', &quot;' AND SLEEP(5) --&quot;)">
+                <div class="labs-payload-header">
+                  <span class="labs-severity-badge medium">
+                    <i class="fas fa-info-circle"></i> Medium
+                  </span>
+                  <button class="labs-copy-btn" onclick="event.stopPropagation(); copyText(&quot;' AND SLEEP(5) --&quot;)">
+                    <i class="fas fa-copy"></i>
+                  </button>
+                </div>
+                <h4>Time-Based Blind</h4>
+                <code class="labs-code-block">' AND SLEEP(5) --</code>
+                <p>Infers data through response time delays</p>
+                <div class="labs-payload-meta">
+                  <span><i class="fas fa-clock"></i> Timing Attack</span>
+                  <span><i class="fas fa-eye-slash"></i> Blind</span>
+                </div>
+              </div>
+
+              <div class="labs-payload-card" data-severity="high" onclick="loadPayload('sql', &quot;' OR 1=1 --&quot;)">
+                <div class="labs-payload-header">
+                  <span class="labs-severity-badge high">
+                    <i class="fas fa-exclamation-circle"></i> High
+                  </span>
+                  <button class="labs-copy-btn" onclick="event.stopPropagation(); copyText(&quot;' OR 1=1 --&quot;)">
+                    <i class="fas fa-copy"></i>
+                  </button>
+                </div>
+                <h4>Boolean Bypass</h4>
+                <code class="labs-code-block">' OR 1=1 --</code>
+                <p>Alternative boolean-based authentication bypass</p>
+                <div class="labs-payload-meta">
+                  <span><i class="fas fa-check-circle"></i> Boolean</span>
+                  <span><i class="fas fa-star"></i> Classic</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- XSS Lab -->
+        <div class="labs-panel" id="lab-xss">
+          <div class="labs-panel-header">
+            <div class="labs-panel-title">
+              <div class="labs-panel-icon xss-gradient">
+                <i class="fas fa-code"></i>
+              </div>
+              <div>
+                <h2>Cross-Site Scripting Laboratory</h2>
+                <p>Explore client-side script injection vulnerabilities</p>
+              </div>
+            </div>
+            <div class="labs-panel-actions">
+              <button class="labs-action-btn" onclick="clearLabHistory('xss')">
+                <i class="fas fa-trash"></i>
+                <span>Clear</span>
+              </button>
+
+            </div>
+          </div>
+
+          <div class="labs-alert labs-alert-info">
+            <i class="fas fa-info-circle"></i>
+            <div>
+              <strong>Safe Analysis Mode</strong>
+              <p>XSS payloads are analyzed but not executed. All scripts are safely escaped for educational purposes.</p>
+            </div>
+          </div>
+
+          <div class="labs-workspace">
+            <div class="labs-workspace-section">
+              <div class="labs-section-header">
+                <h3><i class="fas fa-terminal"></i> Payload Console</h3>
+                <div class="labs-section-badge">Interactive</div>
+              </div>
+              
+              <div class="labs-terminal">
+                <div class="labs-terminal-header">
+                  <div class="labs-terminal-dots">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="labs-terminal-title">XSS Vector Builder</div>
+                  <div class="labs-terminal-actions">
+                    <button onclick="document.getElementById('xss-input').value = ''">
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="labs-terminal-body">
+                  <div class="labs-terminal-prompt">
+                    <span class="labs-prompt-symbol">$</span>
+                    <span class="labs-prompt-path">~/labs/xss</span>
+                    <span class="labs-prompt-cursor">▊</span>
+                  </div>
+                  <textarea 
+                    id="xss-input" 
+                    class="labs-code-input" 
+                    placeholder="Enter XSS payload..."
+                    spellcheck="false"
+                  ></textarea>
+                </div>
+                <div class="labs-terminal-footer">
+                  <div class="labs-terminal-info">
+                    <span><i class="fas fa-circle" style="color: #10b981"></i> Ready</span>
+                    <span>UTF-8</span>
+                    <span>HTML/JS</span>
+                  </div>
+                  <div class="labs-terminal-buttons">
+                    <button class="labs-btn labs-btn-secondary" onclick="resetLab('xss')">
+                      <i class="fas fa-rotate-right"></i> Reset
+                    </button>
+                    <button class="labs-btn labs-btn-primary" onclick="executePayload('xss')">
+                      <i class="fas fa-play"></i> Analyze
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="labs-workspace-section">
+              <div class="labs-section-header">
+                <h3><i class="fas fa-chart-line"></i> Analysis Results</h3>
+                <div class="labs-section-badge labs-badge-pulse">Live</div>
+              </div>
+              
+              <div class="labs-output" id="xss-output">
+                <div class="labs-output-empty">
+                  <div class="labs-empty-icon">
+                    <i class="fas fa-code"></i>
+                  </div>
+                  <h4>Ready to Analyze</h4>
+                  <p>Enter an XSS payload and click Analyze to see detailed vector analysis</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="labs-library">
+            <div class="labs-library-header">
+              <h3><i class="fas fa-book-open"></i> XSS Attack Vectors</h3>
+              <div class="labs-library-filter">
+                <button class="labs-filter-btn active" data-filter="all">All</button>
+                <button class="labs-filter-btn" data-filter="critical">Critical</button>
+                <button class="labs-filter-btn" data-filter="high">High</button>
+                <button class="labs-filter-btn" data-filter="medium">Medium</button>
+              </div>
+            </div>
+
+            <div class="labs-payload-grid">
+              <div class="labs-payload-card" data-severity="critical" onclick="loadPayload('xss', '&lt;script&gt;alert(1)&lt;/script&gt;')">
+                <div class="labs-payload-header">
+                  <span class="labs-severity-badge critical">
+                    <i class="fas fa-skull-crossbones"></i> Critical
+                  </span>
+                  <button class="labs-copy-btn" onclick="event.stopPropagation(); copyText('&lt;script&gt;alert(1)&lt;/script&gt;')">
+                    <i class="fas fa-copy"></i>
+                  </button>
+                </div>
+                <h4>Script Tag Injection</h4>
+                <code class="labs-code-block">&lt;script&gt;alert(1)&lt;/script&gt;</code>
+                <p>Classic XSS using script tags for arbitrary code execution</p>
+                <div class="labs-payload-meta">
+                  <span><i class="fas fa-code"></i> Reflected</span>
+                  <span><i class="fas fa-star"></i> Classic</span>
+                </div>
+              </div>
+
+              <div class="labs-payload-card" data-severity="high" onclick="loadPayload('xss', '&lt;img src=x onerror=alert(1)&gt;')">
+                <div class="labs-payload-header">
+                  <span class="labs-severity-badge high">
+                    <i class="fas fa-exclamation-circle"></i> High
+                  </span>
+                  <button class="labs-copy-btn" onclick="event.stopPropagation(); copyText('&lt;img src=x onerror=alert(1)&gt;')">
+                    <i class="fas fa-copy"></i>
+                  </button>
+                </div>
+                <h4>Event Handler</h4>
+                <code class="labs-code-block">&lt;img src=x onerror=alert(1)&gt;</code>
+                <p>XSS through image error handler event</p>
+                <div class="labs-payload-meta">
+                  <span><i class="fas fa-image"></i> Image</span>
+                  <span><i class="fas fa-bolt"></i> Event</span>
+                </div>
+              </div>
+
+              <div class="labs-payload-card" data-severity="high" onclick="loadPayload('xss', '&lt;svg onload=alert(1)&gt;')">
+                <div class="labs-payload-header">
+                  <span class="labs-severity-badge high">
+                    <i class="fas fa-exclamation-circle"></i> High
+                  </span>
+                  <button class="labs-copy-btn" onclick="event.stopPropagation(); copyText('&lt;svg onload=alert(1)&gt;')">
+                    <i class="fas fa-copy"></i>
+                  </button>
+                </div>
+                <h4>SVG Injection</h4>
+                <code class="labs-code-block">&lt;svg onload=alert(1)&gt;</code>
+                <p>SVG-based XSS with onload event handler</p>
+                <div class="labs-payload-meta">
+                  <span><i class="fas fa-vector-square"></i> SVG</span>
+                  <span><i class="fas fa-fire"></i> Modern</span>
+                </div>
+              </div>
+
+              <div class="labs-payload-card" data-severity="high" onclick="loadPayload('xss', '&lt;iframe src=javascript:alert(1)&gt;')">
+                <div class="labs-payload-header">
+                  <span class="labs-severity-badge high">
+                    <i class="fas fa-exclamation-circle"></i> High
+                  </span>
+                  <button class="labs-copy-btn" onclick="event.stopPropagation(); copyText('&lt;iframe src=javascript:alert(1)&gt;')">
+                    <i class="fas fa-copy"></i>
+                  </button>
+                </div>
+                <h4>Protocol Handler</h4>
+                <code class="labs-code-block">&lt;iframe src=javascript:alert(1)&gt;</code>
+                <p>JavaScript protocol in iframe source attribute</p>
+                <div class="labs-payload-meta">
+                  <span><i class="fas fa-window-restore"></i> iframe</span>
+                  <span><i class="fas fa-link"></i> Protocol</span>
+                </div>
+              </div>
+
+              <div class="labs-payload-card" data-severity="medium" onclick="loadPayload('xss', '&lt;body onload=alert(1)&gt;')">
+                <div class="labs-payload-header">
+                  <span class="labs-severity-badge medium">
+                    <i class="fas fa-info-circle"></i> Medium
+                  </span>
+                  <button class="labs-copy-btn" onclick="event.stopPropagation(); copyText('&lt;body onload=alert(1)&gt;')">
+                    <i class="fas fa-copy"></i>
+                  </button>
+                </div>
+                <h4>Body Onload</h4>
+                <code class="labs-code-block">&lt;body onload=alert(1)&gt;</code>
+                <p>XSS through body onload event</p>
+                <div class="labs-payload-meta">
+                  <span><i class="fas fa-file-code"></i> DOM</span>
+                  <span><i class="fas fa-clock"></i> Delayed</span>
+                </div>
+              </div>
+
+              <div class="labs-payload-card" data-severity="medium" onclick="loadPayload('xss', '&lt;input onfocus=alert(1) autofocus&gt;')">
+                <div class="labs-payload-header">
+                  <span class="labs-severity-badge medium">
+                    <i class="fas fa-info-circle"></i> Medium
+                  </span>
+                  <button class="labs-copy-btn" onclick="event.stopPropagation(); copyText('&lt;input onfocus=alert(1) autofocus&gt;')">
+                    <i class="fas fa-copy"></i>
+                  </button>
+                </div>
+                <h4>Auto-trigger</h4>
+                <code class="labs-code-block">&lt;input onfocus=alert(1) autofocus&gt;</code>
+                <p>Self-triggering XSS with autofocus attribute</p>
+                <div class="labs-payload-meta">
+                  <span><i class="fas fa-keyboard"></i> Input</span>
+                  <span><i class="fas fa-magic"></i> Auto</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Session Hijacking Lab -->
+        <div class="labs-panel" id="lab-session">
+          <div class="labs-panel-header">
+            <div class="labs-panel-title">
+              <div class="labs-panel-icon session-gradient">
+                <i class="fas fa-key"></i>
+              </div>
+              <div>
+                <h2>Session Hijacking & Token Analysis</h2>
+                <p>Evaluate session token security and authentication mechanisms</p>
+              </div>
+            </div>
+            <div class="labs-panel-actions">
+              <button class="labs-action-btn" onclick="clearLabHistory('session')">
+                <i class="fas fa-trash"></i>
+                <span>Clear</span>
+              </button>
+
+            </div>
+          </div>
+
+          <div class="labs-alert labs-alert-success">
+            <i class="fas fa-lock"></i>
+            <div>
+              <strong>Security Analysis Tool</strong>
+              <p>Analyze session token strength and identify potential security weaknesses in authentication systems.</p>
+            </div>
+          </div>
+
+          <div class="labs-workspace">
+            <div class="labs-workspace-section">
+              <div class="labs-section-header">
+                <h3><i class="fas fa-terminal"></i> Token Analyzer</h3>
+                <div class="labs-section-badge">Interactive</div>
+              </div>
+              
+              <div class="labs-terminal">
+                <div class="labs-terminal-header">
+                  <div class="labs-terminal-dots">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="labs-terminal-title">Session Token Inspector</div>
+                  <div class="labs-terminal-actions">
+                    <button onclick="document.getElementById('session-input').value = ''">
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="labs-terminal-body">
+                  <div class="labs-terminal-prompt">
+                    <span class="labs-prompt-symbol">$</span>
+                    <span class="labs-prompt-path">~/labs/session-analysis</span>
+                    <span class="labs-prompt-cursor">▊</span>
+                  </div>
+                  <textarea 
+                    id="session-input" 
+                    class="labs-code-input" 
+                    placeholder="Enter session token..."
+                    spellcheck="false"
+                  ></textarea>
+                </div>
+                <div class="labs-terminal-footer">
+                  <div class="labs-terminal-info">
+                    <span><i class="fas fa-circle" style="color: #10b981"></i> Ready</span>
+                    <span>UTF-8</span>
+                    <span>Token</span>
+                  </div>
+                  <div class="labs-terminal-buttons">
+                    <button class="labs-btn labs-btn-secondary" onclick="resetLab('session')">
+                      <i class="fas fa-rotate-right"></i> Reset
+                    </button>
+                    <button class="labs-btn labs-btn-primary" onclick="executePayload('session')">
+                      <i class="fas fa-search"></i> Analyze
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="labs-workspace-section">
+              <div class="labs-section-header">
+                <h3><i class="fas fa-chart-line"></i> Security Assessment</h3>
+                <div class="labs-section-badge labs-badge-pulse">Live</div>
+              </div>
+              
+              <div class="labs-output" id="session-output">
+                <div class="labs-output-empty">
+                  <div class="labs-empty-icon">
+                    <i class="fas fa-key"></i>
+                  </div>
+                  <h4>Ready to Analyze</h4>
+                  <p>Enter a session token and click Analyze to evaluate its security strength</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="labs-library">
+            <div class="labs-library-header">
+              <h3><i class="fas fa-user-secret"></i> Weak Credentials Database</h3>
+              <p class="labs-library-subtitle">Common default credentials found in real-world systems</p>
+            </div>
+
+            <div class="labs-credentials-grid">
+              <div class="labs-credential-card">
+                <div class="labs-cred-header">
+                  <i class="fas fa-user-shield"></i>
+                  <span>Default Administrator</span>
+                </div>
+                <div class="labs-cred-body">
+                  <div class="labs-cred-field">
+                    <label>Username</label>
+                    <div class="labs-cred-value">
+                      <code>admin</code>
+                      <button onclick="copyText('admin')"><i class="fas fa-copy"></i></button>
+                    </div>
+                  </div>
+                  <div class="labs-cred-field">
+                    <label>Password</label>
+                    <div class="labs-cred-value">
+                      <code>admin123</code>
+                      <button onclick="copyText('admin123')"><i class="fas fa-copy"></i></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="labs-cred-footer">
+                  <span class="labs-risk-badge critical">Critical Risk</span>
+                </div>
+              </div>
+
+              <div class="labs-credential-card">
+                <div class="labs-cred-header">
+                  <i class="fas fa-user-shield"></i>
+                  <span>System Administrator</span>
+                </div>
+                <div class="labs-cred-body">
+                  <div class="labs-cred-field">
+                    <label>Username</label>
+                    <div class="labs-cred-value">
+                      <code>administrator</code>
+                      <button onclick="copyText('administrator')"><i class="fas fa-copy"></i></button>
+                    </div>
+                  </div>
+                  <div class="labs-cred-field">
+                    <label>Password</label>
+                    <div class="labs-cred-value">
+                      <code>password</code>
+                      <button onclick="copyText('password')"><i class="fas fa-copy"></i></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="labs-cred-footer">
+                  <span class="labs-risk-badge critical">Critical Risk</span>
+                </div>
+              </div>
+
+              <div class="labs-credential-card">
+                <div class="labs-cred-header">
+                  <i class="fas fa-user-shield"></i>
+                  <span>Root Access</span>
+                </div>
+                <div class="labs-cred-body">
+                  <div class="labs-cred-field">
+                    <label>Username</label>
+                    <div class="labs-cred-value">
+                      <code>root</code>
+                      <button onclick="copyText('root')"><i class="fas fa-copy"></i></button>
+                    </div>
+                  </div>
+                  <div class="labs-cred-field">
+                    <label>Password</label>
+                    <div class="labs-cred-value">
+                      <code>toor</code>
+                      <button onclick="copyText('toor')"><i class="fas fa-copy"></i></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="labs-cred-footer">
+                  <span class="labs-risk-badge high">High Risk</span>
+                </div>
+              </div>
+
+              <div class="labs-credential-card">
+                <div class="labs-cred-header">
+                  <i class="fas fa-user-shield"></i>
+                  <span>Guest Account</span>
+                </div>
+                <div class="labs-cred-body">
+                  <div class="labs-cred-field">
+                    <label>Username</label>
+                    <div class="labs-cred-value">
+                      <code>guest</code>
+                      <button onclick="copyText('guest')"><i class="fas fa-copy"></i></button>
+                    </div>
+                  </div>
+                  <div class="labs-cred-field">
+                    <label>Password</label>
+                    <div class="labs-cred-value">
+                      <code>guest</code>
+                      <button onclick="copyText('guest')"><i class="fas fa-copy"></i></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="labs-cred-footer">
+                  <span class="labs-risk-badge medium">Medium Risk</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="labs-security-tips">
+              <h4><i class="fas fa-shield-halved"></i> Security Best Practices</h4>
+              <div class="labs-tips-grid">
+                <div class="labs-tip-card">
+                  <i class="fas fa-random"></i>
+                  <h5>Strong Randomness</h5>
+                  <p>Use cryptographically secure random generation (minimum 32 characters)</p>
+                </div>
+                <div class="labs-tip-card">
+                  <i class="fas fa-sync-alt"></i>
+                  <h5>Token Rotation</h5>
+                  <p>Implement automatic token refresh and expiration policies</p>
+                </div>
+                <div class="labs-tip-card">
+                  <i class="fas fa-cookie"></i>
+                  <h5>Secure Storage</h5>
+                  <p>Use HttpOnly, Secure, and SameSite cookie flags</p>
+                </div>
+                <div class="labs-tip-card">
+                  <i class="fas fa-fingerprint"></i>
+                  <h5>Multi-Factor Auth</h5>
+                  <p>Add additional verification layers beyond passwords</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <footer>
+      © 2025 CYB 237 Project – King Abdulaziz University
+    </footer>
+
+    <!-- Scroll to top button -->
+    <div class="scroll-top-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7" /></svg>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+    <script src="labs.js"></script>
+  </body>
+</html>
